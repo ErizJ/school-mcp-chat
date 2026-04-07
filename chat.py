@@ -124,7 +124,12 @@ def execute_tool(name: str, args: dict) -> str:
         elif name == "list_students":
             class_name = args.get("class_name", "")
             grade = args.get("grade", 0)
-            if class_name:
+            if class_name and grade:
+                rows = query(
+                    "SELECT name, student_id, class_name, grade, major FROM students WHERE class_name = %s AND grade = %s",
+                    (class_name, grade),
+                )
+            elif class_name:
                 rows = query(
                     "SELECT name, student_id, class_name, grade, major FROM students WHERE class_name = %s",
                     (class_name,),

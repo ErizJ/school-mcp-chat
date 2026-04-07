@@ -66,6 +66,11 @@ def list_students(class_name: str = "", grade: int = 0) -> list:
         class_name: 班级名称，留空则不限
         grade: 年级（如 2024），0 则不限
     """
+    if class_name and grade:
+        return query(
+            "SELECT name, student_id, class_name, grade, major FROM students WHERE class_name = %s AND grade = %s",
+            (class_name, grade),
+        )
     if class_name:
         return query(
             "SELECT name, student_id, class_name, grade, major FROM students WHERE class_name = %s",

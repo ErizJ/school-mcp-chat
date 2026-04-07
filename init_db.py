@@ -34,7 +34,7 @@ def init():
             CREATE TABLE IF NOT EXISTS teachers (
                 id           INT PRIMARY KEY AUTO_INCREMENT,
                 name         VARCHAR(50)  NOT NULL COMMENT '姓名',
-                employee_no  VARCHAR(20)  NOT NULL COMMENT '工号',
+                employee_no  VARCHAR(20)  NOT NULL UNIQUE COMMENT '工号',
                 department   VARCHAR(100) COMMENT '院系',
                 title        VARCHAR(50)  COMMENT '职称',
                 email        VARCHAR(100) COMMENT '邮箱'
@@ -46,7 +46,7 @@ def init():
             CREATE TABLE IF NOT EXISTS students (
                 id          INT PRIMARY KEY AUTO_INCREMENT,
                 name        VARCHAR(50) NOT NULL COMMENT '姓名',
-                student_id  VARCHAR(20) NOT NULL COMMENT '学号',
+                student_id  VARCHAR(20) NOT NULL UNIQUE COMMENT '学号',
                 class_name  VARCHAR(50) COMMENT '班级',
                 grade       INT         COMMENT '年级',
                 major       VARCHAR(100) COMMENT '专业'
